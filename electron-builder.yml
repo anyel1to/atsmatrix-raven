@@ -1,0 +1,41 @@
+appId: com.atsmatrix.raven
+productName: ATS MATRIX RAVEN
+copyright: Copyright © 2026 ATS MATRIX
+executableName: ATS-MATRIX-RAVEN
+directories:
+  output: release
+  buildResources: desktop/build
+files:
+  - desktop/main.mjs
+  - desktop/preload.mjs
+  - desktop/splash.html
+  - desktop/nitro-host.mjs
+  - desktop/build/**
+  - package.json
+extraResources:
+  - from: desktop/build
+    to: build
+    filter:
+      - "**/*"
+  - from: .vercel/output
+    to: nitro
+    filter:
+      - "**/*"
+win:
+  icon: desktop/build/icon.ico
+  signAndEditExecutable: false
+  target:
+    - target: portable
+      arch:
+        - x64
+    - target: zip
+      arch:
+        - x64
+portable:
+  artifactName: ATS-MATRIX-RAVEN-${version}-portable.exe
+asar: true
+npmRebuild: false
+nodeGypRebuild: false
+electronLanguages:
+  - en-US
+  - es-ES

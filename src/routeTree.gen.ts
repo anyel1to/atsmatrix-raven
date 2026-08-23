@@ -11,7 +11,9 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AnalyticsRouteImport } from './routes/analytics'
+import { Route as BriefRouteImport } from './routes/brief'
 import { Route as CamerasRouteImport } from './routes/cameras'
+import { Route as DesktopRouteImport } from './routes/desktop'
 import { Route as HotlistRouteImport } from './routes/hotlist'
 import { Route as MapRouteImport } from './routes/map'
 import { Route as ReadsRouteImport } from './routes/reads'
@@ -26,9 +28,19 @@ const AnalyticsRoute = AnalyticsRouteImport.update({
   path: '/analytics',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BriefRoute = BriefRouteImport.update({
+  id: '/brief',
+  path: '/brief',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CamerasRoute = CamerasRouteImport.update({
   id: '/cameras',
   path: '/cameras',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DesktopRoute = DesktopRouteImport.update({
+  id: '/desktop',
+  path: '/desktop',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HotlistRoute = HotlistRouteImport.update({
@@ -50,7 +62,9 @@ const ReadsRoute = ReadsRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/analytics': typeof AnalyticsRoute
+  '/brief': typeof BriefRoute
   '/cameras': typeof CamerasRoute
+  '/desktop': typeof DesktopRoute
   '/hotlist': typeof HotlistRoute
   '/map': typeof MapRoute
   '/reads': typeof ReadsRoute
@@ -58,7 +72,9 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/analytics': typeof AnalyticsRoute
+  '/brief': typeof BriefRoute
   '/cameras': typeof CamerasRoute
+  '/desktop': typeof DesktopRoute
   '/hotlist': typeof HotlistRoute
   '/map': typeof MapRoute
   '/reads': typeof ReadsRoute
@@ -67,21 +83,41 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/analytics': typeof AnalyticsRoute
+  '/brief': typeof BriefRoute
   '/cameras': typeof CamerasRoute
+  '/desktop': typeof DesktopRoute
   '/hotlist': typeof HotlistRoute
   '/map': typeof MapRoute
   '/reads': typeof ReadsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/analytics' | '/cameras' | '/hotlist' | '/map' | '/reads'
+  fullPaths:
+    | '/'
+    | '/analytics'
+    | '/brief'
+    | '/cameras'
+    | '/desktop'
+    | '/hotlist'
+    | '/map'
+    | '/reads'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/analytics' | '/cameras' | '/hotlist' | '/map' | '/reads'
+  to:
+    | '/'
+    | '/analytics'
+    | '/brief'
+    | '/cameras'
+    | '/desktop'
+    | '/hotlist'
+    | '/map'
+    | '/reads'
   id:
     | '__root__'
     | '/'
     | '/analytics'
+    | '/brief'
     | '/cameras'
+    | '/desktop'
     | '/hotlist'
     | '/map'
     | '/reads'
@@ -90,7 +126,9 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AnalyticsRoute: typeof AnalyticsRoute
+  BriefRoute: typeof BriefRoute
   CamerasRoute: typeof CamerasRoute
+  DesktopRoute: typeof DesktopRoute
   HotlistRoute: typeof HotlistRoute
   MapRoute: typeof MapRoute
   ReadsRoute: typeof ReadsRoute
@@ -112,11 +150,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AnalyticsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/brief': {
+      id: '/brief'
+      path: '/brief'
+      fullPath: '/brief'
+      preLoaderRoute: typeof BriefRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/cameras': {
       id: '/cameras'
       path: '/cameras'
       fullPath: '/cameras'
       preLoaderRoute: typeof CamerasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/desktop': {
+      id: '/desktop'
+      path: '/desktop'
+      fullPath: '/desktop'
+      preLoaderRoute: typeof DesktopRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/hotlist': {
@@ -146,7 +198,9 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AnalyticsRoute: AnalyticsRoute,
+  BriefRoute: BriefRoute,
   CamerasRoute: CamerasRoute,
+  DesktopRoute: DesktopRoute,
   HotlistRoute: HotlistRoute,
   MapRoute: MapRoute,
   ReadsRoute: ReadsRoute,

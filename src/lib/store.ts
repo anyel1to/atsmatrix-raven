@@ -16,6 +16,7 @@ import {
   SEED_KNOWN_PLATES,
 } from "./catalog";
 import { normalizePlate } from "./utils";
+import "./desktop";
 
 const SEED_CAMERAS: Camera[] = [
   {
@@ -232,8 +233,16 @@ export const useRaven = create<RavenState>()(
         set((s) => ({ knownPlates: [entry, ...s.knownPlates] })),
       removeKnown: (id) =>
         set((s) => ({ knownPlates: s.knownPlates.filter((k) => k.id !== id) })),
-      pushAlert: (alert) =>
-        set((s) => ({ alerts: [alert, ...s.alerts].slice(0, 80) })),
+      pushAlert: (alert) => {
+        set((s) => ({ alerts: [alert, ...s.alerts].slice(0, 80) }));
+        if (typeof window !== "undefined") {
+          window.ravenDesktop?.hotAlert({
+            plate: alert.plate,
+            cameraName: alert.cameraName,
+            reason: alert.reason,
+          });
+        }
+      },
       ackAlert: (id) =>
         set((s) => ({
           alerts: s.alerts.map((a) => (a.id === id ? { ...a, acked: true } : a)),

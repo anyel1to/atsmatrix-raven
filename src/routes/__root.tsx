@@ -4,7 +4,7 @@ import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import { AppShell } from "@/components/layout/app-shell";
 import appCss from "../styles.css?url";
 
-const APP_NAME = "Raven";
+const APP_NAME = "ATS MATRIX RAVEN";
 
 export const Route = createRootRoute({
   head: () => ({
@@ -15,7 +15,7 @@ export const Route = createRootRoute({
       { name: "theme-color", content: "#090b0e" },
       {
         name: "description",
-        content: "Raven — street-level vehicle intelligence. Live ALPR, USB and IP cameras, hotlist alerts.",
+        content: "ATS MATRIX RAVEN — Windows Command Center. Street-level vehicle intelligence. Live ALPR, USB and IP cameras, hotlist alerts.",
       },
     ],
     links: [

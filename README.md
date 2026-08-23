@@ -8,12 +8,13 @@
 [![React](https://img.shields.io/badge/React_19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev/)
 [![CSS](https://img.shields.io/badge/CSS-1572B6?style=for-the-badge&logo=css3&logoColor=white)](#stack)
 [![SQL](https://img.shields.io/badge/SQL-336791?style=for-the-badge&logo=postgresql&logoColor=white)](#stack)
+[![Windows](https://img.shields.io/badge/Windows-Command%20Center-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/anyel1to/ATSMATRIX-SYSTEM-TRACKER-ALPR/releases/tag/v1.0.0)
 [![License](https://img.shields.io/badge/License-ATS%20MATRIX%20Proprietary-334155?style=for-the-badge)](./LICENSE)
 
 > Crime arrives in a vehicle. Most cameras only notice after.  
 > **RAVEN** is the ATS MATRIX command center that reads plates while the car is still on the property.
 
-Connect USB webcams and IP cameras you already own. Live wall. ALPR. Hotlist. Known residents. Search. Map. Analytics. On-demand PDF export.
+Connect USB webcams and IP cameras you already own. Live wall. ALPR. Hotlist. Known residents. Search. Map. Analytics. On-demand PDF export. **Official Windows EXE.**
 
 Independent product. Not affiliated with Flock Safety or any law-enforcement bureau.
 
@@ -31,7 +32,7 @@ Independent product. Not affiliated with Flock Safety or any law-enforcement bur
 | **Cameras** | USB, IP snapshot, MJPEG, HLS, or simulated neighborhood scenes |
 | **Map** | Cutler Trace site plan with FOV cones and live vehicle dots |
 | **Analytics** | 24h volume, unique plates, last-hour rate, hot hits |
-| **Brief** | 10-page ATS MATRIX pitch + licenses — export as PDF |
+| **Windows** | Official x64 Command Center — extract ZIP, run `ATS-MATRIX-RAVEN.exe` |
 
 ![Reads](screenshots/reads.png)
 ![Map](screenshots/map.png)
@@ -115,7 +116,23 @@ See [SECURITY.md](./SECURITY.md). This is not legal advice.
 | **SQL** | Persistence migrations |
 | **HTML** | Product brief and install surfaces |
 
-React 19 · TanStack Start / Router · Tailwind CSS v4 · Zustand · pdf-lib · hls.js · Grok vision (Identify)
+## Windows Command Center
+
+Official runtime: **ATS MATRIX RAVEN for Windows 10/11 x64**.
+
+**[Download v1.0.0 ZIP](https://github.com/anyel1to/ATSMATRIX-SYSTEM-TRACKER-ALPR/releases/download/v1.0.0/ATS-MATRIX-RAVEN-1.0.0-win.zip)** · [Release notes](https://github.com/anyel1to/ATSMATRIX-SYSTEM-TRACKER-ALPR/releases/tag/v1.0.0) · [Windows guide](./docs/WINDOWS.md)
+
+| | |
+| --- | --- |
+| Artifact | `ATS-MATRIX-RAVEN-1.0.0-win.zip` |
+| Run | Extract → `ATS-MATRIX-RAVEN.exe` |
+| SHA-256 | `2d6d1219…fdb6324c` |
+| App ID | `com.atsmatrix.raven` |
+| Publisher | ATS MATRIX |
+
+Native window, splash, tray, Windows toasts on hot hits, USB cameras, wall fullscreen. Preview builds are unsigned — SmartScreen may warn.
+
+The ZIP is a GitHub **Release** asset (too large for git). Source for the shell lives in [`desktop/`](./desktop/).
 
 Operator state (cameras, hotlist, known plates, reads) persists in the browser. Simulated Cutler Trace traffic is demonstration data.
 

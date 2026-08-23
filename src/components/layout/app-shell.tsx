@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react";
-import { Link, useRouterState } from "@tanstack/react-router";
+import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import {
   Activity,
   Camera,
+  FileText,
   LayoutGrid,
   Map as MapIcon,
+  Monitor,
   ShieldAlert,
   SlidersHorizontal,
 } from "lucide-react";
@@ -18,6 +20,7 @@ import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import { isDesktopApp } from "@/lib/desktop";
 
 const NAV = [
   { to: "/", label: "Live", icon: LayoutGrid },
@@ -26,10 +29,13 @@ const NAV = [
   { to: "/map", label: "Map", icon: MapIcon },
   { to: "/cameras", label: "Cameras", icon: Camera },
   { to: "/analytics", label: "Analytics", icon: SlidersHorizontal },
+  { to: "/brief", label: "Brief", icon: FileText },
+  { to: "/desktop", label: "Windows", icon: Monitor },
 ] as const;
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const path = useRouterState({ select: (s) => s.location.pathname });
+  const navigate = useNavigate();
   const [clock, setClock] = useState<Date | null>(null);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const hydrated = useRaven((s) => s.hydrated);
@@ -45,8 +51,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     startEngine();
     setClock(new Date());
     const id = window.setInterval(() => setClock(new Date()), 1000);
-    return () => window.clearInterval(id);
-  }, []);
+    const stopNav = window.ravenDesktop?.onNavigate((next) => {
+      void navigate({ to: next });
+    });
+    return () => {
+      window.clearInterval(id);
+      stopNav?.();
+    };
+  }, [navigate]);
 
   return (
     <TooltipProvider delayDuration={250}>
@@ -87,11 +99,29 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   {unacked} hot
                 </Link>
               )}
+              {isDesktopApp() ? (
+                <span className="hidden rounded-full border border-detect/30 bg-detect/10 px-2 py-0.5 font-mono text-[10px] tracking-wide text-detect uppercase sm:inline">
+                  Windows official
+                </span>
+              ) : (
+                <Link
+                  to="/desktop"
+                  className="hidden text-xs text-muted-foreground hover:text-foreground sm:inline"
+                >
+                  Get Windows app
+                </Link>
+              )}
               <Link
                 to="/analytics"
                 className="text-xs text-muted-foreground hover:text-foreground lg:hidden"
               >
                 Stats
+              </Link>
+              <Link
+                to="/brief"
+                className="text-xs text-muted-foreground hover:text-foreground lg:hidden"
+              >
+                Brief
               </Link>
               <Button
                 size="icon-sm"
@@ -181,6 +211,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <p className="text-xs leading-relaxed text-muted-foreground">
             Simulated cameras run ALPR on-device. USB and IP feeds use motion tracking; press Identify on a USB tile to run vision analysis.
           </p>
+          <Button asChild variant="secondary" className="w-full justify-start">
+            <Link to="/brief" onClick={() => setSettingsOpen(false)}>
+              <FileText />
+              ATS MATRIX brief
+            </Link>
+          </Button>
         </SheetContent>
       </Sheet>
       <Toaster theme="dark" position="bottom-right" />
@@ -192,10 +228,10 @@ function Brand({ compact }: { compact?: boolean }) {
   return (
     <Link to="/" className={cn("flex items-center gap-2.5 px-4 py-4", compact && "px-0 py-0")}>
       <img src="/favicon.svg" alt="" className="size-7" />
-      {!compact && (
-        <span className="text-sm font-semibold tracking-[0.22em]">RAVEN</span>
-      )}
-      {compact && <span className="text-sm font-semibold tracking-[0.22em] lg:hidden">RAVEN</span>}
+      <span className={cn("flex flex-col", compact && "lg:hidden")}>
+        <span className="text-sm font-semibold tracking-[0.22em] leading-none">RAVEN</span>
+        <span className="mt-1 text-[9px] tracking-[0.18em] text-muted-foreground uppercase">ATS MATRIX</span>
+      </span>
     </Link>
   );
 }

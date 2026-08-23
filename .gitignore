@@ -5,3 +5,7 @@ node_modules/
 .env.*
 .vercel/
 dist/
+release/
+.cache/
+public/desktop/*.zip
+public/desktop/*.exe

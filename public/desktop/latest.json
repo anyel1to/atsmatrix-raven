@@ -1,0 +1,17 @@
+{
+  "product": "ATS MATRIX RAVEN",
+  "company": "ATS MATRIX",
+  "version": "1.0.0",
+  "platform": "win32-x64",
+  "publisher": "ATS MATRIX",
+  "appId": "com.atsmatrix.raven",
+  "github": "https://github.com/anyel1to/ATSMATRIX-SYSTEM-TRACKER-ALPR",
+  "release": "https://github.com/anyel1to/ATSMATRIX-SYSTEM-TRACKER-ALPR/releases/tag/v1.0.0",
+  "files": [
+    {
+      "name": "ATS-MATRIX-RAVEN-1.0.0-win.zip",
+      "bytes": 169201681,
+      "sha256": "2d6d12190cba973a021651b5acaf9b8dc6748b8edff93833dcf2c881fdb6324c"
+    }
+  ]
+}
