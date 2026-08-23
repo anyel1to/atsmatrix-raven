@@ -4,8 +4,11 @@
 
 [![Product](https://img.shields.io/badge/Product-RAVEN-5ee0c8?style=for-the-badge)](https://github.com/anyel1to/ATSMATRIX-SYSTEM-TRACKER-ALPR)
 [![Company](https://img.shields.io/badge/ATSMATRIX-Technologies-0ea5e9?style=for-the-badge)](https://atsmatrix.com)
+[![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![React](https://img.shields.io/badge/React_19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev/)
+[![CSS](https://img.shields.io/badge/CSS-1572B6?style=for-the-badge&logo=css3&logoColor=white)](#stack)
+[![SQL](https://img.shields.io/badge/SQL-336791?style=for-the-badge&logo=postgresql&logoColor=white)](#stack)
 [![License](https://img.shields.io/badge/License-ATS%20MATRIX%20Proprietary-334155?style=for-the-badge)](./LICENSE)
-[![Edition](https://img.shields.io/badge/Edition-Command%20Center-10b981?style=for-the-badge)](./docs/PRODUCT-BRIEF.md)
 
 > Crime arrives in a vehicle. Most cameras only notice after.  
 > **RAVEN** is the ATS MATRIX command center that reads plates while the car is still on the property.
@@ -104,6 +107,13 @@ See [SECURITY.md](./SECURITY.md). This is not legal advice.
 ---
 
 ## Stack
+
+| Language | Role |
+| --- | --- |
+| **TypeScript** | Command center, ALPR engine, camera wall, hotlist, map, PDF export |
+| **CSS** | Design tokens, ops-center theme |
+| **SQL** | Persistence migrations |
+| **HTML** | Product brief and install surfaces |
 
 React 19 · TanStack Start / Router · Tailwind CSS v4 · Zustand · pdf-lib · hls.js · Grok vision (Identify)
 
