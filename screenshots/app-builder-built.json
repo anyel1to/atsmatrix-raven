@@ -1,0 +1,42 @@
+{
+  "url": "http://127.0.0.1:8081/",
+  "viewports": {
+    "desktop": {
+      "width": 1280,
+      "height": 800,
+      "status": 200,
+      "title": "Raven",
+      "hasCanvas": true,
+      "bodyTextLen": 1220,
+      "bodyTextHash": "4b8a8900a54c256f9fb69aa49bf5a7889fd49627cb0d7b191e59ac66de240f2c",
+      "bodyTextPrefix": "RAVEN Live Reads Hotlist Map Cameras Analytics Settings Cutler T",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-built.png"
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844,
+      "status": 200,
+      "title": "Raven",
+      "hasCanvas": true,
+      "bodyTextLen": 1155,
+      "bodyTextHash": "1f02e97c92ddfcda32dca94c4a41225ca33166936b1d612fe727ebfbc344b52d",
+      "bodyTextPrefix": "RAVEN Stats 01:56:24 LIVE WALL Cutler Trace Grid Focus Add camer",
+      "horizontalOverflow": false,
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshot": "/workspace/screenshots/app-builder-built-mobile.png"
+    }
+  },
+  "brandWarnings": [
+    "BRAND WARNING: this looks like a game/canvas app but src/lib/og/site.json is missing \"type\": \"x:game\". X uses og:type=x:game to present the unfurl as a game card — set it in /workspace/src/lib/og/site.json per /workspace/.grok/skills/og/SKILL.md. Do not invent x:type or overload twitter:card as the game signal."
+  ],
+  "authWarnings": [],
+  "verdictFile": "/workspace/screenshots/app-builder-built.json",
+  "divergesFromBaseline": true,
+  "baselineReasons": [
+    "mobile: body text replaced (similar length, page start changed)"
+  ]
+}
