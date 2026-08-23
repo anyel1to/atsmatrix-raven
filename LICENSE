@@ -1,0 +1,59 @@
+ATS MATRIX PRODUCT LICENSE
+RAVEN — SYSTEM TRACKER ALPR
+Copyright (c) 2026 ATS MATRIX (Anyelo). All rights reserved.
+
+Product: RAVEN (street-level vehicle intelligence / command-center edition)
+Company: ATS MATRIX
+Repository: ATSMATRIX-SYSTEM-TRACKER-ALPR
+
+1. GRANT
+
+ATS MATRIX grants the licensee a non-exclusive, non-transferable license to
+operate this RAVEN command-center edition for internal evaluation and for
+lawful security operations on property the licensee controls.
+
+2. YOU MAY
+
+  a. Run the command center, connect cameras you are authorized to use, and
+     maintain hotlists and known-resident plates for that property.
+  b. Present the product brief and the live wall in a sales or HOA meeting
+     under the ATS MATRIX name.
+  c. Make a reasonable number of copies of the product brief for internal
+     decision-makers.
+
+3. YOU MAY NOT
+
+  a. Remove or obscure ATS MATRIX, RAVEN, or author marks.
+  b. Resell RAVEN as a third-party LPR cloud, or imply it is a Flock Safety,
+     Axon, or government system.
+  c. Use the software to violate privacy, recording, or civil-rights law.
+  d. Reverse engineer the neighborhood simulation for a competing branded LPR
+     product without a written ATS MATRIX agreement.
+
+4. WARRANTY
+
+RAVEN is provided as a command-center edition. Simulated cameras are for
+demonstration. USB and IP results depend on lighting, lens, network, and
+browser capability. ATS MATRIX disclaims implied warranties of merchantability
+and fitness for a particular purpose to the extent permitted by law. Identify
+accuracy is not guaranteed. Hotlist matches must be visually confirmed before
+any real-world action.
+
+5. TRADEMARKS
+
+ATS MATRIX and RAVEN are marks of ATS MATRIX. Other names (Reolink, HLS, and
+similar) belong to their owners and are used only for compatibility
+description. This product is not affiliated with, endorsed by, or a substitute
+for Flock Safety or any law-enforcement bureau.
+
+6. THIRD-PARTY SOFTWARE
+
+Open-source libraries bundled with this edition remain under their original
+licenses (MIT, ISC, Apache-2.0, and others). See docs/THIRD-PARTY-LICENSES.md.
+Those licenses are not replaced by this grant.
+
+7. CONTACT
+
+ATS MATRIX · Anyelo
+https://atsmatrix.com
+https://github.com/anyel1to
