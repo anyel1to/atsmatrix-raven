@@ -8,7 +8,7 @@
 [![React](https://img.shields.io/badge/React_19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev/)
 [![CSS](https://img.shields.io/badge/CSS-1572B6?style=for-the-badge&logo=css3&logoColor=white)](#stack)
 [![SQL](https://img.shields.io/badge/SQL-336791?style=for-the-badge&logo=postgresql&logoColor=white)](#stack)
-[![Windows](https://img.shields.io/badge/Windows-Command%20Center-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/anyel1to/ATSMATRIX-SYSTEM-TRACKER-ALPR/releases/tag/v1.0.0)
+[![Windows](https://img.shields.io/badge/Windows-Command%20Center-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/anyel1to/ATSMATRIX-SYSTEM-TRACKER-ALPR/releases/tag/v1.0.1)
 [![License](https://img.shields.io/badge/License-ATS%20MATRIX%20Proprietary-334155?style=for-the-badge)](./LICENSE)
 
 > Crime arrives in a vehicle. Most cameras only notice after.  
@@ -120,13 +120,13 @@ See [SECURITY.md](./SECURITY.md). This is not legal advice.
 
 Official runtime: **ATS MATRIX RAVEN for Windows 10/11 x64**.
 
-**[Download v1.0.0 ZIP](https://github.com/anyel1to/ATSMATRIX-SYSTEM-TRACKER-ALPR/releases/download/v1.0.0/ATS-MATRIX-RAVEN-1.0.0-win.zip)** · [Release notes](https://github.com/anyel1to/ATSMATRIX-SYSTEM-TRACKER-ALPR/releases/tag/v1.0.0) · [Windows guide](./docs/WINDOWS.md)
+**[Download v1.0.1 ZIP](https://github.com/anyel1to/ATSMATRIX-SYSTEM-TRACKER-ALPR/releases/download/v1.0.1/ATS-MATRIX-RAVEN-1.0.1-win.zip)** · [Release notes](https://github.com/anyel1to/ATSMATRIX-SYSTEM-TRACKER-ALPR/releases/tag/v1.0.1) · [Windows guide](./docs/WINDOWS.md)
 
 | | |
 | --- | --- |
-| Artifact | `ATS-MATRIX-RAVEN-1.0.0-win.zip` |
+| Artifact | `ATS-MATRIX-RAVEN-1.0.1-win.zip` |
 | Run | Extract → `ATS-MATRIX-RAVEN.exe` |
-| SHA-256 | `2d6d1219…fdb6324c` |
+| SHA-256 | `2c6052a4…cc17492f` |
 | App ID | `com.atsmatrix.raven` |
 | Publisher | ATS MATRIX |
 

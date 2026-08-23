@@ -17,6 +17,10 @@ extraResources:
     to: build
     filter:
       - "**/*"
+  - from: desktop
+    to: engine
+    filter:
+      - nitro-host.mjs
   - from: .vercel/output
     to: nitro
     filter:

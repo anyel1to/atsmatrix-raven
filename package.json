@@ -1,7 +1,7 @@
 {
   "name": "ats-matrix-raven",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "ATS MATRIX",
   "description": "ATS MATRIX RAVEN — street-level vehicle intelligence. Official Windows Command Center.",
   "main": "desktop/main.mjs",

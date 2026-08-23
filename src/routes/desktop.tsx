@@ -6,12 +6,12 @@ import { isDesktopApp } from "@/lib/desktop";
 
 export const Route = createFileRoute("/desktop")({ component: DesktopPage });
 
-const VERSION = "1.0.0";
+const VERSION = "1.0.1";
 const ZIP = `/desktop/ATS-MATRIX-RAVEN-${VERSION}-win.zip`;
 const GITHUB_RELEASE =
   "https://github.com/anyel1to/ATSMATRIX-SYSTEM-TRACKER-ALPR/releases/latest";
 const GITHUB_ZIP = `https://github.com/anyel1to/ATSMATRIX-SYSTEM-TRACKER-ALPR/releases/download/v${VERSION}/ATS-MATRIX-RAVEN-${VERSION}-win.zip`;
-const SHA256 = "2d6d12190cba973a021651b5acaf9b8dc6748b8edff93833dcf2c881fdb6324c";
+const SHA256 = "2c6052a41fb6c7a2bd7d49b42c695b1f595393e90706df9303d111d3cc17492f";
 
 const SPECS = [
   ["Edition", "Command Center for Windows"],

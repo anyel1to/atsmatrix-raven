@@ -11,8 +11,7 @@ import {
   session,
 } from "electron";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
-import { spawn } from "node:child_process";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import http from "node:http";
 import fs from "node:fs";
 
@@ -25,7 +24,8 @@ const PACKAGED_PORT = Number(process.env.RAVEN_PORT ?? 47821);
 let mainWindow = null;
 let splashWindow = null;
 let tray = null;
-let serverChild = null;
+let engineServer = null;
+const logLines = [];
 
 const gotLock = app.requestSingleInstanceLock();
 if (!gotLock) {
@@ -205,17 +205,26 @@ function createTray() {
   tray.on("click", () => mainWindow?.show());
 }
 
-function waitForHttp(url, timeoutMs = 60_000) {
+function engineLog(msg) {
+  const line = `[${new Date().toISOString()}] ${msg instanceof Error ? (msg.stack ?? msg.message) : String(msg)}`;
+  logLines.push(line);
+  if (logLines.length > 200) logLines.shift();
+  try {
+    const dir = app.getPath("userData");
+    fs.mkdirSync(dir, { recursive: true });
+    fs.appendFileSync(path.join(dir, "engine.log"), `${line}\n`);
+  } catch {
+    /* ignore */
+  }
+}
+
+function waitForHttp(url, timeoutMs = 20_000) {
   const started = Date.now();
   return new Promise((resolve, reject) => {
     const tick = () => {
       const req = http.get(url, (res) => {
         res.resume();
-        if ((res.statusCode ?? 500) < 500) {
-          resolve(url);
-          return;
-        }
-        retry();
+        resolve(url);
       });
       req.on("error", retry);
       req.setTimeout(1500, () => {
@@ -225,44 +234,38 @@ function waitForHttp(url, timeoutMs = 60_000) {
     };
     const retry = () => {
       if (Date.now() - started > timeoutMs) {
-        reject(new Error("RAVEN server did not start in time"));
+        reject(new Error(`RAVEN engine did not answer at ${url}`));
         return;
       }
-      setTimeout(tick, 250);
+      setTimeout(tick, 200);
     };
     tick();
   });
 }
 
-function startPackagedServer() {
-  const hostScript = path.join(__dirname, "nitro-host.mjs");
+async function startPackagedServer() {
   const packagedNitro = path.join(process.resourcesPath, "nitro");
   const localNitro = path.join(__dirname, "..", ".vercel", "output");
   const nitroRoot = fs.existsSync(path.join(packagedNitro, "functions"))
     ? packagedNitro
     : localNitro;
-  const entry = path.join(nitroRoot, "functions", "__server.func", "index.mjs");
-  if (!fs.existsSync(entry) || !fs.existsSync(hostScript)) {
-    return Promise.resolve(DEV_URL);
-  }
+  const extraHost = path.join(process.resourcesPath, "engine", "nitro-host.mjs");
+  const localHost = path.join(__dirname, "nitro-host.mjs");
+  const hostPath = fs.existsSync(extraHost) ? extraHost : localHost;
   const port = PACKAGED_PORT;
-  serverChild = spawn(process.execPath, [hostScript], {
-    env: {
-      ...process.env,
-      ELECTRON_RUN_AS_NODE: "1",
-      PORT: String(port),
-      NITRO_PORT: String(port),
-      RAVEN_NITRO_ROOT: nitroRoot,
-    },
-    stdio: "ignore",
-    windowsHide: true,
+
+  engineLog(`host=${hostPath}`);
+  engineLog(`nitro=${nitroRoot}`);
+  engineLog(`port=${port}`);
+
+  const mod = await import(pathToFileURL(hostPath).href);
+  engineServer = await mod.startRavenEngine({
+    nitroRoot,
+    port,
+    log: engineLog,
   });
-  serverChild.on("exit", (code) => {
-    if (code && mainWindow) {
-      dialog.showErrorBox(PRODUCT, `The command center engine stopped (${code}).`);
-    }
-  });
-  return waitForHttp(`http://127.0.0.1:${port}/`);
+  await waitForHttp(`http://127.0.0.1:${port}/__raven/health`, 12_000);
+  return `http://127.0.0.1:${port}/`;
 }
 
 ipcMain.on("raven:hot", (_event, payload) => {
@@ -294,7 +297,11 @@ app.on("window-all-closed", () => {
 });
 
 app.on("before-quit", () => {
-  if (serverChild && !serverChild.killed) serverChild.kill();
+  try {
+    engineServer?.close();
+  } catch {
+    /* ignore */
+  }
 });
 
 app.whenReady().then(async () => {
@@ -310,11 +317,18 @@ app.whenReady().then(async () => {
   createTray();
 
   try {
-    const url = app.isPackaged ? await startPackagedServer() : await waitForHttp(DEV_URL, 8_000).catch(() => startPackagedServer());
+    const url = app.isPackaged
+      ? await startPackagedServer()
+      : await waitForHttp(DEV_URL, 8_000).catch(() => startPackagedServer());
     createWindow(url);
   } catch (err) {
     splashWindow?.close();
-    dialog.showErrorBox(PRODUCT, err instanceof Error ? err.message : String(err));
+    const detail = [
+      err instanceof Error ? err.message : String(err),
+      "",
+      ...logLines.slice(-12),
+    ].join("\n");
+    dialog.showErrorBox(PRODUCT, detail);
     app.quit();
   }
 });

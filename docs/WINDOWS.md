@@ -3,7 +3,7 @@
 Official desktop runtime for **Windows 10 / 11 (x64)**.
 
 Publisher: **ATS MATRIX**  
-Product: **RAVEN 1.0.0**  
+Product: **RAVEN 1.0.1**  
 App ID: `com.atsmatrix.raven`  
 Executable: `ATS-MATRIX-RAVEN.exe`
 
@@ -11,9 +11,9 @@ Executable: `ATS-MATRIX-RAVEN.exe`
 
 GitHub Release (recommended):
 
-**[v1.0.0 — ATS-MATRIX-RAVEN-1.0.0-win.zip](https://github.com/anyel1to/ATSMATRIX-SYSTEM-TRACKER-ALPR/releases/tag/v1.0.0)**
+**[v1.0.1 — ATS-MATRIX-RAVEN-1.0.1-win.zip](https://github.com/anyel1to/ATSMATRIX-SYSTEM-TRACKER-ALPR/releases/tag/v1.0.1)**
 
-SHA-256: `2d6d12190cba973a021651b5acaf9b8dc6748b8edff93833dcf2c881fdb6324c`
+SHA-256: `2c6052a41fb6c7a2bd7d49b42c695b1f595393e90706df9303d111d3cc17492f`
 
 ## Install
 
