@@ -18,6 +18,9 @@ Connect USB webcams and IP cameras you already own. Live wall. ALPR. Hotlist. Kn
 
 Independent product. Not affiliated with Flock Safety or any law-enforcement bureau.
 
+https://github.com/user-attachments/assets/7151aa76-cbf0-49e2-b02a-ccbb6669aed4
+
+
 ---
 
 ## Live command center
